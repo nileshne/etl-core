@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "etl-core"
+version = "2.3.1"
+description = "Core ETL framework built on PySpark - SCD, deduplication, schema evolution"
+requires-python = ">=3.10"
+license = {text = "Proprietary"}
+authors = [
+    {name = "NovaPipeline Engineering", email = "team@novapipeline.tech"}
+]
+
+dependencies = [
+    "pyspark>=3.5.0",
+    "delta-spark>=3.1.0",
+    "ingestion-framework>=1.5.0",
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "pytest-spark>=0.6",
+    "ruff>=0.3.0",
+    "mypy>=1.8",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=src/etl_core --cov-report=term-missing"
