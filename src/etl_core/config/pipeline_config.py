@@ -45,6 +45,6 @@ class PipelineConfig:
     dedup_key_columns: list[str] = field(default_factory=list)
     dedup_order_column: Optional[str] = None
     optimize_after_merge: bool = True
-    vacuum_retention_hours: int = 168  # 7 days
+    vacuum_retention_hours: int = 336  # 7 days
     enable_schema_evolution: bool = False
     tags: dict[str, str] = field(default_factory=dict)
