@@ -40,6 +40,7 @@ class PipelineConfig:
     key_columns: list[str] = field(default_factory=list)
     partition_columns: list[str] = field(default_factory=list)
     z_order_columns: list[str] = field(default_factory=list)
+    target_partition_count: int = 200  # NPT-501: No more hardcoded values
     transformations: list[TransformConfig] = field(default_factory=list)
     dedup_strategy: Optional[DeduplicationStrategy] = None
     dedup_key_columns: list[str] = field(default_factory=list)
