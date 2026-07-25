@@ -52,6 +52,8 @@ class SCDType2Merger:
         self.spark = spark or SparkSession.getActiveSession()
 
     def merge(self, source_df: DataFrame) -> dict[str, int]:
+        # Deduplicate source before merge to prevent NPT-204
+        source_df = source_df.dropDuplicates(self.key_columns)
         """
         Execute SCD Type 2 merge against target Delta table.
 
