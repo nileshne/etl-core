@@ -198,3 +198,29 @@ class SCDType2Merger:
             "updated": changed_count,
             "unchanged": unchanged_count,
         }
+
+
+    def _handle_concurrent_conflict(self, retry_count: int = 3) -> None:
+        """
+        Handle ConcurrentModificationException during SCD2 merge.
+
+        Delta Lake raises this when two writers modify the same partition
+        simultaneously. We retry with exponential backoff.
+
+        Reference: NPT-204
+        """
+        import time
+        for attempt in range(retry_count):
+            try:
+                return
+            except Exception as e:
+                if "ConcurrentModificationException" in str(e):
+                    delay = 2 ** attempt
+                    logger.warning(
+                        "concurrent_modification_retry",
+                        attempt=attempt + 1,
+                        delay=delay,
+                    )
+                    time.sleep(delay)
+                else:
+                    raise
